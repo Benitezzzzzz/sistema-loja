@@ -3,6 +3,9 @@
 from dados import produtos, gerar_id
 from utils import linha, pausar, ler_texto, ler_inteiro, ler_decimal, confirmar, formatar_moeda
 
+# Abaixo ou igual a esta quantidade o produto é considerado com estoque baixo
+ESTOQUE_MINIMO = 5
+
 
 def buscar_produto(id_produto):
     for produto in produtos:
@@ -50,6 +53,46 @@ def listar_produtos():
     for produto in produtos:
         print(f"{produto['id']:<5}{produto['nome']:<25}"
               f"{formatar_moeda(produto['preco']):>14}{produto['quantidade']:>10}")
+
+
+def consultar_produto():
+    print("\n--- CONSULTAR PRODUTO ---")
+    if len(produtos) == 0:
+        print("Nenhum produto cadastrado.")
+        return
+
+    print("1 - Buscar por ID")
+    print("2 - Buscar por nome")
+    opcao = input("Opção: ").strip()
+
+    encontrados = []
+    if opcao == "1":
+        produto = buscar_produto(ler_inteiro("ID do produto: ", 1))
+        if produto is not None:
+            encontrados.append(produto)
+    elif opcao == "2":
+        trecho = ler_texto("Digite o nome (ou parte dele): ").lower()
+        for produto in produtos:
+            if trecho in produto["nome"].lower():
+                encontrados.append(produto)
+    else:
+        print("Opção inválida.")
+        return
+
+    if len(encontrados) == 0:
+        print("Nenhum produto encontrado.")
+        return
+
+    for produto in encontrados:
+        print()
+        print(f"ID:         {produto['id']}")
+        print(f"Nome:       {produto['nome']}")
+        print(f"Preço:      {formatar_moeda(produto['preco'])}")
+        print(f"Estoque:    {produto['quantidade']}")
+        if produto["quantidade"] == 0:
+            print("Situação:   SEM ESTOQUE")
+        elif produto["quantidade"] <= ESTOQUE_MINIMO:
+            print("Situação:   estoque baixo")
 
 
 def atualizar_produto():
@@ -115,8 +158,9 @@ def menu_produtos():
         print("GERENCIAR PRODUTOS")
         print("1 - Cadastrar produto")
         print("2 - Listar produtos")
-        print("3 - Atualizar produto")
-        print("4 - Excluir produto")
+        print("3 - Consultar produto")
+        print("4 - Atualizar produto")
+        print("5 - Excluir produto")
         print("0 - Voltar")
         linha()
         opcao = input("Digite a opção desejada: ").strip()
@@ -126,8 +170,10 @@ def menu_produtos():
         elif opcao == "2":
             listar_produtos()
         elif opcao == "3":
-            atualizar_produto()
+            consultar_produto()
         elif opcao == "4":
+            atualizar_produto()
+        elif opcao == "5":
             excluir_produto()
         elif opcao == "0":
             break

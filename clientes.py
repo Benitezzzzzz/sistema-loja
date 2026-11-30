@@ -53,9 +53,57 @@ def listar_clientes():
         print("Nenhum cliente cadastrado.")
         return
 
-    print(f"{'ID':<5}{'NOME':<25}{'CPF':<15}{'TELEFONE':<15}")
+    print(f"{'ID':<5}{'NOME':<25}{'CPF':<16}{'TELEFONE':<15}")
     for cliente in clientes:
-        print(f"{cliente['id']:<5}{cliente['nome']:<25}{cliente['cpf']:<15}{cliente['telefone']:<15}")
+        print(f"{cliente['id']:<5}{cliente['nome']:<25}"
+              f"{formatar_cpf(cliente['cpf']):<16}{cliente['telefone']:<15}")
+
+
+def formatar_cpf(cpf):
+    """Ex: 12345678901 -> 123.456.789-01"""
+    return f"{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:]}"
+
+
+def consultar_cliente():
+    print("\n--- CONSULTAR CLIENTE ---")
+    if len(clientes) == 0:
+        print("Nenhum cliente cadastrado.")
+        return
+
+    print("1 - Buscar por ID")
+    print("2 - Buscar por CPF")
+    print("3 - Buscar por nome")
+    opcao = input("Opção: ").strip()
+
+    encontrados = []
+    if opcao == "1":
+        cliente = buscar_cliente(ler_inteiro("ID do cliente: ", 1))
+        if cliente is not None:
+            encontrados.append(cliente)
+    elif opcao == "2":
+        cpf = ler_cpf()
+        for cliente in clientes:
+            if cliente["cpf"] == cpf:
+                encontrados.append(cliente)
+    elif opcao == "3":
+        trecho = ler_texto("Digite o nome (ou parte dele): ").lower()
+        for cliente in clientes:
+            if trecho in cliente["nome"].lower():
+                encontrados.append(cliente)
+    else:
+        print("Opção inválida.")
+        return
+
+    if len(encontrados) == 0:
+        print("Nenhum cliente encontrado.")
+        return
+
+    for cliente in encontrados:
+        print()
+        print(f"ID:       {cliente['id']}")
+        print(f"Nome:     {cliente['nome']}")
+        print(f"CPF:      {formatar_cpf(cliente['cpf'])}")
+        print(f"Telefone: {cliente['telefone']}")
 
 
 def atualizar_cliente():
@@ -114,8 +162,9 @@ def menu_clientes():
         print("GERENCIAR CLIENTES")
         print("1 - Cadastrar cliente")
         print("2 - Listar clientes")
-        print("3 - Atualizar cliente")
-        print("4 - Excluir cliente")
+        print("3 - Consultar cliente")
+        print("4 - Atualizar cliente")
+        print("5 - Excluir cliente")
         print("0 - Voltar")
         linha()
         opcao = input("Digite a opção desejada: ").strip()
@@ -125,8 +174,10 @@ def menu_clientes():
         elif opcao == "2":
             listar_clientes()
         elif opcao == "3":
-            atualizar_cliente()
+            consultar_cliente()
         elif opcao == "4":
+            atualizar_cliente()
+        elif opcao == "5":
             excluir_cliente()
         elif opcao == "0":
             break
