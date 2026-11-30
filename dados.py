@@ -3,7 +3,8 @@
 
 produtos = []   # cada produto: {"id", "nome", "preco", "quantidade"}
 clientes = []   # cada cliente: {"id", "nome", "cpf", "telefone"}
-vendas = []     # cada venda: {"id", "cliente", "produto", "quantidade", "preco_unitario", "total"}
+vendas = []     # cada venda: {"id", "id_cliente", "cliente", "id_produto", "produto",
+                #              "quantidade", "preco_unitario", "total"}
 
 # Próximo ID de cada lista (não reaproveita IDs de itens excluídos)
 proximo_id = {

@@ -57,7 +57,9 @@ def registrar_venda():
     produto["quantidade"] -= quantidade
     venda = {
         "id": gerar_id("venda"),
+        "id_cliente": cliente["id"],
         "cliente": cliente["nome"],
+        "id_produto": produto["id"],
         "produto": produto["nome"],
         "quantidade": quantidade,
         "preco_unitario": produto["preco"],
