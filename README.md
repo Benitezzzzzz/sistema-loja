@@ -6,9 +6,9 @@ Projeto avaliativo da disciplina **Coding** – Curso de Análise e Desenvolvime
 
 | Nome | Matrícula |
 |------|-----------|
-| _preencher_ | _preencher_ |
-| _preencher_ | _preencher_ |
-| _preencher_ | _preencher_ |
+| Renan Benitez Andrade | 03362854 |
+| Pedro Yan de Araujo Silva | 03364069 |
+| Israel de Oliveira Macedo Damazio | 03364073 |
 
 ## Descrição
 
@@ -25,17 +25,25 @@ Sistema em Python, executado pelo terminal, para ajudar no gerenciamento de uma 
 **Produtos**
 - Cadastrar (nome, ID automático, preço e quantidade em estoque)
 - Listar (ID, nome, preço e quantidade disponível)
+- Consultar por ID ou por parte do nome (mostra se está sem estoque ou com estoque baixo)
 - Atualizar (nome, preço ou quantidade)
 - Excluir (com confirmação)
 
 **Clientes**
 - Cadastrar (nome, ID automático, CPF e telefone)
 - Listar, atualizar e excluir
+- Consultar por ID, CPF ou parte do nome
 
 **Vendas**
 - Registrar venda: escolher cliente e produto, informar a quantidade, ver o total e confirmar
 - O estoque é atualizado automaticamente após a venda
 - Listar as vendas realizadas e o total vendido
+
+**Relatórios**
+- Produtos com estoque baixo (até 5 unidades)
+- Vendas por cliente (quantidade de compras e total gasto)
+- Produtos mais vendidos (ranking por quantidade)
+- Resumo geral (estoque, clientes, vendas, faturamento e ticket médio)
 
 ## Regras de negócio
 
@@ -52,7 +60,8 @@ Sistema em Python, executado pelo terminal, para ajudar no gerenciamento de uma 
 Requisito: Python 3 instalado.
 
 ```bash
-cd sistema_loja
+git clone https://github.com/Benitezzzzzz/sistema-loja.git
+cd sistema-loja
 python main.py
 ```
 
@@ -61,17 +70,18 @@ python main.py
 ## Organização do código
 
 ```
-sistema_loja/
+sistema-loja/
 ├── main.py       # Ponto de entrada: exibe o menu principal
 ├── dados.py      # Listas em memória (produtos, clientes, vendas) e geração de IDs
 ├── utils.py      # Funções de leitura e validação de entradas, formatação de moeda
 ├── produtos.py   # CRUD de produtos e submenu de produtos
 ├── clientes.py   # CRUD de clientes e submenu de clientes
 ├── vendas.py     # Registro e listagem de vendas
+├── relatorios.py # Relatórios de estoque, vendas e resumo geral
 └── README.md
 ```
 
-Cada produto, cliente e venda é guardado como um **dicionário** dentro de uma **lista**. O `main.py` chama o submenu de cada módulo, e cada submenu chama as funções de cadastro, listagem, atualização e exclusão.
+Cada produto, cliente e venda é guardado como um **dicionário** dentro de uma **lista**. O `main.py` chama o submenu de cada módulo, e cada submenu chama as funções de cadastro, listagem, consulta, atualização e exclusão. O módulo `relatorios.py` apenas lê as listas e agrupa os dados usando dicionários.
 
 ## Uso de Inteligência Artificial
 
