@@ -4,6 +4,7 @@ from utils import linha
 from produtos import menu_produtos
 from clientes import menu_clientes
 from vendas import menu_vendas
+from relatorios import menu_relatorios
 
 
 def exibir_menu_principal():
@@ -16,6 +17,7 @@ def exibir_menu_principal():
     print("1 - Gerenciar Produtos")
     print("2 - Gerenciar Clientes")
     print("3 - Vendas")
+    print("4 - Relatórios")
     print("0 - Sair do Sistema")
     linha()
 
@@ -31,6 +33,8 @@ def main():
             menu_clientes()
         elif opcao == "3":
             menu_vendas()
+        elif opcao == "4":
+            menu_relatorios()
         elif opcao == "0":
             print("Saindo do sistema... Até logo!")
             break
