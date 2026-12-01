@@ -27,6 +27,17 @@ def cpf_ja_existe(cpf):
     return False
 
 
+def ler_telefone(mensagem):
+    """Lê um telefone com DDD: 10 ou 11 números (aceita parênteses, traço e espaço)."""
+    while True:
+        telefone = input(mensagem)
+        for simbolo in "()- ":
+            telefone = telefone.replace(simbolo, "")
+        if telefone.isdigit() and len(telefone) in (10, 11):
+            return telefone
+        print("Erro: o telefone deve ter 10 ou 11 números (com DDD).")
+
+
 def cadastrar_cliente():
     print("\n--- CADASTRAR CLIENTE ---")
 
@@ -35,7 +46,7 @@ def cadastrar_cliente():
     if cpf_ja_existe(cpf):
         print("Erro: já existe um cliente com esse CPF.")
         return
-    telefone = ler_texto("Telefone: ")
+    telefone = ler_telefone("Telefone: ")
 
     cliente = {
         "id": gerar_id("cliente"),
@@ -127,7 +138,7 @@ def atualizar_cliente():
     if opcao == "1":
         cliente["nome"] = ler_texto("Novo nome: ")
     elif opcao == "2":
-        cliente["telefone"] = ler_texto("Novo telefone: ")
+        cliente["telefone"] = ler_telefone("Novo telefone: ")
     else:
         print("Opção inválida.")
         return
