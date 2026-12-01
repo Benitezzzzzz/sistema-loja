@@ -85,6 +85,8 @@ Cada produto, cliente e venda é guardado como um **dicionário** dentro de uma 
 
 ## Uso de Inteligência Artificial
 
+| # | Prompt utilizado | Objetivo | Resultado |
+|---|------------------|----------|-----------|
 | 1 | "Realiza os pulls relacionados ao trabalho de Coding" | Localizar o repositório do projeto no GitHub e baixá-lo no computador | A IA encontrou o repositório `sistema-loja`, clonou na pasta do projeto e mostrou o histórico de commits |
 | 2 | "Podemos dar continuidade ao projeto" (com o PDF do enunciado) | Comparar o código com os requisitos do enunciado e identificar o que faltava | A IA apontou a falta da operação de consulta e de PRs, criou a consulta de produtos/clientes e o menu de relatórios, e testou o sistema |
 | 3 | "Me passa o passo a passo de comandos que tenho que executar no terminal" | Aprender o fluxo de branch, commit, push e Pull Request para todos do grupo contribuírem | A IA explicou os comandos do Git e como resolver erros de autenticação no GitHub |
