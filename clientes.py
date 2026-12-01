@@ -67,12 +67,17 @@ def listar_clientes():
     print(f"{'ID':<5}{'NOME':<25}{'CPF':<16}{'TELEFONE':<15}")
     for cliente in clientes:
         print(f"{cliente['id']:<5}{cliente['nome']:<25}"
-              f"{formatar_cpf(cliente['cpf']):<16}{cliente['telefone']:<15}")
+              f"{formatar_cpf(cliente['cpf']):<16}{formatar_telefone(cliente['telefone']):<15}")
 
 
 def formatar_cpf(cpf):
     """Ex: 12345678901 -> 123.456.789-01"""
     return f"{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:]}"
+
+
+def formatar_telefone(telefone):
+    """Ex: 83999991234 -> (83) 99999-1234 | 8332221111 -> (83) 3222-1111"""
+    return f"({telefone[:2]}) {telefone[2:-4]}-{telefone[-4:]}"
 
 
 def consultar_cliente():
@@ -114,7 +119,7 @@ def consultar_cliente():
         print(f"ID:       {cliente['id']}")
         print(f"Nome:     {cliente['nome']}")
         print(f"CPF:      {formatar_cpf(cliente['cpf'])}")
-        print(f"Telefone: {cliente['telefone']}")
+        print(f"Telefone: {formatar_telefone(cliente['telefone'])}")
 
 
 def atualizar_cliente():

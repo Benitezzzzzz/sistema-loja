@@ -30,7 +30,7 @@ Sistema em Python, executado pelo terminal, para ajudar no gerenciamento de uma 
 - Excluir (com confirmação)
 
 **Clientes**
-- Cadastrar (nome, ID automático, CPF e telefone)
+- Cadastrar (nome, ID automático, CPF e telefone com DDD)
 - Listar, atualizar e excluir
 - Consultar por ID, CPF ou parte do nome
 
@@ -50,6 +50,7 @@ Sistema em Python, executado pelo terminal, para ajudar no gerenciamento de uma 
 - Nome do produto não pode se repetir (sem diferenciar maiúsculas e minúsculas).
 - O preço deve ser maior que zero; a quantidade em estoque não pode ser negativa.
 - O CPF deve ter 11 números e não pode se repetir.
+- O telefone deve ter DDD e 10 ou 11 números (parênteses, traço e espaço são aceitos e removidos).
 - Só é possível vender se houver cliente e produto cadastrados.
 - A quantidade vendida deve ser maior que zero e não pode passar do estoque disponível.
 - Exclusões e vendas pedem confirmação (S/N).
@@ -90,3 +91,5 @@ Cada produto, cliente e venda é guardado como um **dicionário** dentro de uma 
 | 1 | "Realiza os pulls relacionados ao trabalho de Coding" | Localizar o repositório do projeto no GitHub e baixá-lo no computador | A IA encontrou o repositório `sistema-loja`, clonou na pasta do projeto e mostrou o histórico de commits |
 | 2 | "Podemos dar continuidade ao projeto" (com o PDF do enunciado) | Comparar o código com os requisitos do enunciado e identificar o que faltava | A IA apontou a falta da operação de consulta e de PRs, criou a consulta de produtos/clientes e o menu de relatórios, e testou o sistema |
 | 3 | "Me passa o passo a passo de comandos que tenho que executar no terminal" | Aprender o fluxo de branch, commit, push e Pull Request para todos do grupo contribuírem | A IA explicou os comandos do Git e como resolver erros de autenticação no GitHub |
+| 4 | "Bom dia, realiza os commits necessários e verifica o que ficou pendente e faltando" | Sincronizar o projeto com o GitHub e revisar o que faltava após os PRs do grupo | A IA atualizou o repositório local, testou todos os menus e apontou pendências no README, na tabela de IA e na exibição do telefone |
+| 5 | "Realiza as alterações necessárias" | Corrigir as pendências encontradas na revisão | A IA documentou a regra do telefone, formatou o telefone na listagem e na consulta de clientes e abriu um Pull Request com as mudanças |
