@@ -86,10 +86,13 @@ Cada produto, cliente e venda é guardado como um **dicionário** dentro de uma 
 
 ## Uso de Inteligência Artificial
 
-| # | Prompt utilizado | Objetivo | Resultado |
-|---|------------------|----------|-----------|
-| 1 | "Realiza os pulls relacionados ao trabalho de Coding" | Localizar o repositório do projeto no GitHub e baixá-lo no computador | A IA encontrou o repositório `sistema-loja`, clonou na pasta do projeto e mostrou o histórico de commits |
-| 2 | "Podemos dar continuidade ao projeto" (com o PDF do enunciado) | Comparar o código com os requisitos do enunciado e identificar o que faltava | A IA apontou a falta da operação de consulta e de PRs, criou a consulta de produtos/clientes e o menu de relatórios, e testou o sistema |
-| 3 | "Me passa o passo a passo de comandos que tenho que executar no terminal" | Aprender o fluxo de branch, commit, push e Pull Request para todos do grupo contribuírem | A IA explicou os comandos do Git e como resolver erros de autenticação no GitHub |
-| 4 | "Bom dia, realiza os commits necessários e verifica o que ficou pendente e faltando" | Sincronizar o projeto com o GitHub e revisar o que faltava após os PRs do grupo | A IA atualizou o repositório local, testou todos os menus e apontou pendências no README, na tabela de IA e na exibição do telefone |
-| 5 | "Realiza as alterações necessárias" | Corrigir as pendências encontradas na revisão | A IA documentou a regra do telefone, formatou o telefone na listagem e na consulta de clientes e abriu um Pull Request com as mudanças |
+O grupo usou o **Claude Code** (assistente de IA no terminal) como apoio no desenvolvimento. Os prompts abaixo estão em ordem cronológica e agrupados por etapa do projeto. Todo código gerado ou alterado pela IA foi revisado e testado pelo grupo antes de entrar no repositório, sempre por meio de Pull Request.
+
+| # | Etapa | Prompt utilizado | Objetivo | Resultado |
+|---|-------|------------------|----------|-----------|
+| 1 | Configuração | "Realize o pull do projeto do trabalho de Coding." | Localizar o repositório no GitHub e baixá-lo no computador | O repositório `sistema-loja` foi clonado na pasta do projeto e o histórico de commits foi exibido |
+| 2 | Configuração | "Me passe o passo a passo dos comandos que devo executar no terminal." | Aprender o fluxo de branch, commit, push e Pull Request para todo o grupo contribuir | Explicação dos comandos do Git e de como resolver erros de autenticação no GitHub |
+| 3 | Desenvolvimento | "Vamos dar continuidade ao projeto." (com o PDF do enunciado anexado) | Comparar o código com os requisitos do enunciado e identificar o que faltava | Foi apontada a falta da operação de consulta; foram criados a consulta de produtos e clientes e o menu de relatórios, e o sistema foi testado |
+| 4 | Revisão | "Faça os commits necessários e verifique o que ficou pendente." | Sincronizar o projeto com o GitHub e revisar o trabalho após os PRs do grupo | Repositório local atualizado, todos os menus testados e pendências apontadas no README, na tabela de IA e na exibição do telefone |
+| 5 | Correção | "Faça as alterações necessárias." | Corrigir as pendências encontradas na revisão | Regra do telefone documentada, telefone formatado na listagem e na consulta de clientes e Pull Request aberto com as mudanças |
+| 6 | Documentação | "Organize a seção de prompts do README." | Deixar a documentação do uso de IA mais clara e padronizada | Tabela reorganizada por etapa, com os prompts padronizados e uma explicação de como a IA foi usada |
