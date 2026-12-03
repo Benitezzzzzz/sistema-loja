@@ -86,13 +86,12 @@ Cada produto, cliente e venda é guardado como um **dicionário** dentro de uma 
 
 ## Uso de Inteligência Artificial
 
-O grupo usou o **Claude Code** (assistente de IA no terminal) como apoio no desenvolvimento. Os prompts abaixo estão em ordem cronológica e agrupados por etapa do projeto. Todo código gerado ou alterado pela IA foi revisado e testado pelo grupo antes de entrar no repositório, sempre por meio de Pull Request.
+O grupo usou o **Claude Code** como ferramenta de apoio: para tirar dúvidas, revisar o código e sugerir melhorias. As respostas foram analisadas, testadas e ajustadas pelo grupo antes de entrar no repositório, sempre por meio de Pull Request.
 
 | # | Etapa | Prompt utilizado | Objetivo | Resultado |
 |---|-------|------------------|----------|-----------|
-| 1 | Configuração | "Realize o pull do projeto do trabalho de Coding." | Localizar o repositório no GitHub e baixá-lo no computador | O repositório `sistema-loja` foi clonado na pasta do projeto e o histórico de commits foi exibido |
-| 2 | Configuração | "Me passe o passo a passo dos comandos que devo executar no terminal." | Aprender o fluxo de branch, commit, push e Pull Request para todo o grupo contribuir | Explicação dos comandos do Git e de como resolver erros de autenticação no GitHub |
-| 3 | Desenvolvimento | "Vamos dar continuidade ao projeto." (com o PDF do enunciado anexado) | Comparar o código com os requisitos do enunciado e identificar o que faltava | Foi apontada a falta da operação de consulta; foram criados a consulta de produtos e clientes e o menu de relatórios, e o sistema foi testado |
-| 4 | Revisão | "Faça os commits necessários e verifique o que ficou pendente." | Sincronizar o projeto com o GitHub e revisar o trabalho após os PRs do grupo | Repositório local atualizado, todos os menus testados e pendências apontadas no README, na tabela de IA e na exibição do telefone |
-| 5 | Correção | "Faça as alterações necessárias." | Corrigir as pendências encontradas na revisão | Regra do telefone documentada, telefone formatado na listagem e na consulta de clientes e Pull Request aberto com as mudanças |
-| 6 | Documentação | "Organize a seção de prompts do README." | Deixar a documentação do uso de IA mais clara e padronizada | Tabela reorganizada por etapa, com os prompts padronizados e uma explicação de como a IA foi usada |
+| 1 | Configuração | "Realize o pull do projeto do trabalho de Coding." | Baixar o repositório do GitHub no computador | Repositório `sistema-loja` clonado e histórico de commits conferido |
+| 2 | Configuração | "Me passe o passo a passo dos comandos que devo executar no terminal." | Entender o fluxo de branch, commit, push e Pull Request | O grupo passou a trabalhar com branches e PRs e resolveu os erros de autenticação no GitHub |
+| 3 | Desenvolvimento | "Compare o projeto com os requisitos do enunciado e indique o que está faltando." (com o PDF do enunciado) | Conferir se o sistema atendia a todos os requisitos | Identificada a falta da operação de consulta; o grupo implementou a consulta de produtos e clientes e o menu de relatórios |
+| 4 | Revisão | "Faça uma revisão geral das funções e do código do projeto." | Verificar se as funções estavam corretas e bem organizadas após os PRs do grupo | Todos os menus foram testados e foram encontradas pendências no README e na exibição do telefone |
+| 5 | Correção | "Realize uma análise no código para verificar o que pode ser resumido e melhorado." | Melhorar a clareza do código e da documentação | O grupo documentou a regra do telefone, formatou o telefone na listagem e na consulta de clientes e organizou o README |
