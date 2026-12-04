@@ -8,7 +8,7 @@ Projeto avaliativo da disciplina **Coding** – Curso de Análise e Desenvolvime
 |------|-----------|
 | Renan Benitez Andrade | 03362854 |
 | Pedro Yan de Araujo Silva | 03364069 |
-| Guilherme Camilo da Silva Pereira | 03363179 |
+| Israel de Oliveira Macedo Damazio | 03364073 |
 
 ## Descrição
 
