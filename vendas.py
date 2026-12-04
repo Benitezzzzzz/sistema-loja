@@ -79,7 +79,7 @@ def listar_vendas():
     total_geral = 0
     print(f"{'ID':<5}{'CLIENTE':<20}{'PRODUTO':<20}{'QTD':>5}{'TOTAL':>14}")
     for venda in vendas:
-        print(f"{venda['id']:<5}{venda['cliente']:<20}{venda['produto']:<20}"
+        print(f"{venda['id']:<5}{venda['cliente'][:19]:<20}{venda['produto'][:19]:<20}"
               f"{venda['quantidade']:>5}{formatar_moeda(venda['total']):>14}")
         total_geral += venda["total"]
     print(f"\nTotal vendido: {formatar_moeda(total_geral)}")

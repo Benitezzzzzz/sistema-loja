@@ -19,7 +19,7 @@ def relatorio_estoque_baixo():
     print(f"{'ID':<5}{'NOME':<25}{'ESTOQUE':>10}")
     for produto in baixos:
         aviso = "  <- SEM ESTOQUE" if produto["quantidade"] == 0 else ""
-        print(f"{produto['id']:<5}{produto['nome']:<25}{produto['quantidade']:>10}{aviso}")
+        print(f"{produto['id']:<5}{produto['nome'][:24]:<25}{produto['quantidade']:>10}{aviso}")
 
 
 def relatorio_vendas_por_cliente():
@@ -39,7 +39,7 @@ def relatorio_vendas_por_cliente():
 
     print(f"{'CLIENTE':<25}{'COMPRAS':>10}{'TOTAL GASTO':>16}")
     for dados_cliente in resumo.values():
-        print(f"{dados_cliente['nome']:<25}{dados_cliente['compras']:>10}"
+        print(f"{dados_cliente['nome'][:24]:<25}{dados_cliente['compras']:>10}"
               f"{formatar_moeda(dados_cliente['total']):>16}")
 
 
@@ -63,7 +63,7 @@ def relatorio_mais_vendidos():
 
     print(f"{'#':<4}{'PRODUTO':<25}{'QTD':>6}{'FATURADO':>16}")
     for posicao, item in enumerate(ranking, start=1):
-        print(f"{posicao:<4}{item['nome']:<25}{item['quantidade']:>6}"
+        print(f"{posicao:<4}{item['nome'][:24]:<25}{item['quantidade']:>6}"
               f"{formatar_moeda(item['total']):>16}")
 
 
