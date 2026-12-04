@@ -51,7 +51,7 @@ def listar_produtos():
 
     print(f"{'ID':<5}{'NOME':<25}{'PREÇO':>14}{'ESTOQUE':>10}")
     for produto in produtos:
-        print(f"{produto['id']:<5}{produto['nome']:<25}"
+        print(f"{produto['id']:<5}{produto['nome'][:24]:<25}"
               f"{formatar_moeda(produto['preco']):>14}{produto['quantidade']:>10}")
 
 

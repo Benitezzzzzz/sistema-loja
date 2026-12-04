@@ -66,7 +66,7 @@ def listar_clientes():
 
     print(f"{'ID':<5}{'NOME':<25}{'CPF':<16}{'TELEFONE':<15}")
     for cliente in clientes:
-        print(f"{cliente['id']:<5}{cliente['nome']:<25}"
+        print(f"{cliente['id']:<5}{cliente['nome'][:24]:<25}"
               f"{formatar_cpf(cliente['cpf']):<16}{formatar_telefone(cliente['telefone']):<15}")
 
 
