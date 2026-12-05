@@ -1,5 +1,7 @@
 # Funções auxiliares para ler e validar o que o usuário digita.
 
+import math
+
 
 def linha():
     print("=" * 50)
@@ -36,7 +38,10 @@ def ler_decimal(mensagem, minimo=0.01):
     while True:
         try:
             valor = float(input(mensagem).replace(",", "."))
-            if valor < minimo:
+            if not math.isfinite(valor):
+                # float() aceita "nan" e "inf", que não são preços válidos
+                print("Erro: digite um número válido. Ex: 10,50")
+            elif valor < minimo:
                 print(f"Erro: o valor deve ser maior ou igual a {minimo:.2f}.")
             else:
                 return valor
